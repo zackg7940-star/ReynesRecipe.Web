@@ -1,0 +1,15 @@
+﻿@page "{recipeId:guid}"
+@model ReynesRecipe.Web.Pages.Comments.CreateModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<h2>Add Comment</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label>Comment</label>
+        <textarea asp-for="Comment.Text" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-2">Submit</button>
+    <a asp-page="/Recipes/Details" asp-route-id="@Model.RecipeId" class="btn btn-secondary mt-2">Cancel</a>
+</form>

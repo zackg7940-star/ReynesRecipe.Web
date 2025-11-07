@@ -1,0 +1,52 @@
+﻿@page "{id:guid}"
+@model ReynesRecipe.Web.Pages.Recipes.DetailsModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<h2>Recipe Details</h2>
+
+@if (Model.Recipe == null)
+{
+    <p>Recipe not found.</p>
+}
+else
+{
+    <div>
+        <h3>@Model.Recipe.Title</h3>
+
+        <h4>Ingredients</h4>
+        <p>@Model.Recipe.Ingredients</p>
+
+        <h4>Instructions</h4>
+        <p>@Model.Recipe.Instructions</p>
+
+        <a asp-page="Edit" asp-route-id="@Model.Recipe.Id" class="btn btn-primary">Edit</a>
+        <a asp-page="Delete" asp-route-id="@Model.Recipe.Id" class="btn btn-danger">Delete</a>
+        <a asp-page="Index" class="btn btn-secondary">Back</a>
+
+        <hr />
+
+        <!--  Add Comment Button -->
+        <a class="btn btn-success"
+           asp-page="/Comments/Create"
+           asp-route-recipeId="@Model.Recipe.Id">
+            Add Comment
+        </a>
+
+        <h4 class="mt-3">Comments</h4>
+
+        <!--  Show comments -->
+        @if (Model.Recipe.Comments == null || !Model.Recipe.Comments.Any())
+        {
+            <p>No comments yet.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var comment in Model.Recipe.Comments)
+                {
+                    <li>@comment.Text</li>
+                }
+            </ul>
+        }
+    </div>
+}

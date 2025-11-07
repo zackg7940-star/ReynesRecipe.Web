@@ -1,0 +1,23 @@
+﻿@page "{id:guid}"
+@model ReynesRecipe.Web.Pages.Recipes.DeleteModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<h2>Delete Recipe</h2>
+
+@if (Model.Recipe == null)
+{
+    <p>Recipe not found.</p>
+}
+else
+{
+    <div>
+        <h3>Are you sure you want to delete this recipe?</h3>
+
+        <p><strong>@Model.Recipe.Title</strong></p>
+
+        <form method="post">
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+}

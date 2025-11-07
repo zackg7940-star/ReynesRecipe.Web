@@ -1,0 +1,30 @@
+﻿@page
+@model ReynesRecipe.Web.Pages.Recipes.IndexModel
+
+<h1>Recipes</h1>
+
+<a asp-page="Create" class="btn btn-primary">Create New Recipe</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Ingredients</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var recipe in Model.Recipes)
+        {
+            <tr>
+                <td>@recipe.Title</td>
+                <td>@recipe.Ingredients</td>
+                <td>
+                    <a asp-page="Details" asp-route-id="@recipe.Id">View</a> |
+                    <a asp-page="Edit" asp-route-id="@recipe.Id">Edit</a> |
+                    <a asp-page="Delete" asp-route-id="@recipe.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
